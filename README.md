@@ -9,6 +9,8 @@ A PyTorch workflow for designing pixelated RF matching networks and GaN power am
 - Search a 0.5–4 GHz hybrid design with pixelated matching sections, lumped elements, and a broadband bias network.
 - Compare predictions with frozen-design, Momentum, and HB benchmarks. See [Model details](MODEL_CARD.md) and [ADS workflow](docs/ADS.md).
 
+Browse the checkpoints, model card, and evaluation metrics on [Hugging Face](https://huggingface.co/Ravenqh/rf-ads-surrogate).
+
 ## Quick start
 
 Use Python 3.11 or 3.12. From the cloned repository, create and activate a virtual environment and install the dependencies.
