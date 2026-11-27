@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 .venv/
 *.pt
+pixels_momentum/surrogate/manifest.json
 *.npz
 *.ds
 *.s2p
