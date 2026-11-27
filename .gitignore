@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.pt
+*.npz
+*.ds
+*.s2p
+*.gds
+*_wrk/
+design_run*/
+runs/
+dist/

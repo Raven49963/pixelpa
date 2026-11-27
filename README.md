@@ -1,0 +1,54 @@
+# RF ADS Surrogate
+
+A PyTorch workflow for designing pixelated RF matching networks and GaN power amplifiers. The passive ensemble predicts complex two-port S-parameters from an 8×8 copper mask. The active ensemble estimates large-signal behavior from frequency, input drive, and source/load reflection coefficients. A circuit cascade combines the predictions to rank designs before Keysight ADS Momentum and harmonic-balance (HB) verification.
+
+## What you can do
+
+- Predict reciprocal, passive two-port S-parameters and export a 50 Ω Touchstone file from a binary layout mask on CPU or CUDA.
+- Screen narrowband PA layouts with loss-aware S-parameter ensembles, a bias-network cascade, and feasibility-first candidate selection.
+- Search a 0.5–4 GHz hybrid design with pixelated matching sections, lumped elements, and a broadband bias network.
+- Compare predictions with frozen-design, Momentum, and HB benchmarks. See [Model details](MODEL_CARD.md) and [ADS workflow](docs/ADS.md).
+
+## Quick start
+
+Use Python 3.11 or 3.12. From the cloned repository, create and activate a virtual environment and install the dependencies.
+
+```sh
+git clone https://github.com/Raven49963/rf-ads-surrogate.git
+cd rf-ads-surrogate
+python -m pip install -r requirements.txt
+```
+
+Download `rf-ads-surrogate-weights.zip` from the [v0.1.0 GitHub release](https://github.com/Raven49963/rf-ads-surrogate/releases/tag/v0.1.0) and extract it in the repository root. The archive places checkpoints under `pixels_momentum/surrogate/`. It includes a SHA-256 manifest. The checkpoints load with PyTorch's `weights_only=True` mode.
+
+```sh
+python pixels_momentum/surrogate/predict_em.py examples/uwb_imn_mask.npy --out predicted_imn.s2p
+```
+
+This loads the three-member UWB passive ensemble on CPU and writes 80 samples from 0.5 to 12 GHz. Use `--device cuda` for GPU inference or `--checkpoint PATH` to select another passive checkpoint. The model is most useful in the characterized design bands described in the model card.
+
+An input mask is a NumPy array of shape `(8, 8)` containing zeros and ones. A one denotes copper. Port 1 is on the left and port 2 is on the right, with feeds centered on rows 3 and 4 (zero-based). Preserve port orientation when adapting a design. The supplied masks represent the IMN and OMN from the hybrid UWB demonstration.
+
+## Optimize a hybrid PA
+
+```sh
+python pixels_momentum/surrogate/uwb_0p5_4g/design_uwb_0p5_4g_pa.py --out-dir design_run_local
+```
+
+This is a surrogate-only search. It writes the chosen masks, predicted S-parameters, hybrid component values, and predicted PA curves to the output directory. The script uses CUDA automatically if available. For independent electromagnetic and circuit checks, use the [ADS workflow](docs/ADS.md).
+
+## Benchmark snapshot
+
+| Evaluation | Result |
+| --- | --- |
+| Four frozen PA designs, old ensemble → loss-calibrated six-member center | PAE_avs MAE 2.806 → 1.476 percentage points, Pout MAE 0.382 → 0.099 dB |
+| 0.5–4 GHz hybrid PA, 15 frequencies, surrogate vs. ADS | 1.674 pp PAE_avs, 0.195 dB Pout, 0.896 dB large-signal S11 MAE |
+| Same hybrid PA, 141-point ADS sweep at 31.25 dBm drive | Worst large-signal S11 −10.15 dB, minimum output 39.24 dBm, minimum/mean PAE_avs 27.81%/44.35% |
+| Three narrowband optimization cases, ADS acceptance | 0/3 met every hard requirement |
+
+All results refer to simulation. Twenty-four points in the 141-point sweep were recovered with power continuation after the initial frequency sweep returned missing values. Aggregate error does not establish the accuracy of each band edge or high-Q resonance. See [benchmark data](benchmarks/) for the individual experiments.
+
+## License
+
+Project source and released checkpoints are available under [Apache-2.0](LICENSE). Keysight ADS, third-party PDKs, proprietary device model files, and ADS workspaces are separate dependencies. See [NOTICE](NOTICE).
+

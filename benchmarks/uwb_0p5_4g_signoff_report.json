@@ -1,0 +1,256 @@
+{
+  "elapsed_sec": 21.3,
+  "erc": {
+    "lvl1_surrem_hybrid": {
+      "ok": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    "lvl3_realem_hybrid": {
+      "ok": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    "lvl3_sp": {
+      "ok": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    "pow_0p5g": {
+      "ok": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    "pow_2p0g": {
+      "ok": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    "pow_4p0g": {
+      "ok": true,
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "em_surrogate_vs_momentum_audit": {
+    "imn_vec_mae_0p5_4g": 0.0145,
+    "omn_vec_mae_0p5_4g": 0.0394,
+    "imn_vec_mae_3_4g": 0.0189,
+    "omn_vec_mae_3_4g": 0.0831,
+    "imn_vec_mae_all_0p5_12g": 0.123,
+    "omn_vec_mae_all_0p5_12g": 0.1874
+  },
+  "model_vs_ads_l1_mae_active_only": {
+    "Pout_MAE_dB": 0.211,
+    "PAE_avs_MAE_pct": 1.591,
+    "Gain_T_MAE_dB": 0.211,
+    "S11_LS_MAE_dB": 0.275
+  },
+  "model_vs_ads_l3_mae_end_to_end": {
+    "Pout_MAE_dB": 0.195,
+    "PAE_avs_MAE_pct": 1.674,
+    "DE_MAE_pct": 1.662,
+    "Gain_T_MAE_dB": 0.195,
+    "S11_LS_MAE_dB": 0.896
+  },
+  "ads_l3_real_momentum_0p5_4g_performance": {
+    "min_Pout_dBm": 39.43,
+    "max_Pout_dBm": 41.23,
+    "avg_Pout_dBm": 40.27,
+    "min_PAE_avs_pct": 29.41,
+    "max_PAE_avs_pct": 56.21,
+    "avg_PAE_avs_pct": 44.59,
+    "avg_DE_pct": 51.02,
+    "min_Gain_T_dB": 8.18,
+    "max_Gain_T_dB": 9.98,
+    "Gain_ripple_dB": 1.81,
+    "max_S11_LS_dB": -10.24,
+    "uncond_stable_10M_12G": true,
+    "min_K_10M_12G": 2.064,
+    "min_mu_10M_12G": 1.014
+  },
+  "ads_l3_per_freq_table": [
+    {
+      "f_ghz": 0.5,
+      "Pred_Pout_dBm": 40.61,
+      "ADS_L3_Pout_dBm": 40.79,
+      "Pred_PAE_avs_pct": 44.33,
+      "ADS_L3_PAE_avs_pct": 47.03,
+      "ADS_L3_DE_pct": 52.92,
+      "ADS_L3_Gain_T_dB": 9.54,
+      "Pred_S11_dB": -10.95,
+      "ADS_L3_S11_dB": -10.78
+    },
+    {
+      "f_ghz": 0.75,
+      "Pred_Pout_dBm": 39.34,
+      "ADS_L3_Pout_dBm": 39.52,
+      "Pred_PAE_avs_pct": 29.03,
+      "ADS_L3_PAE_avs_pct": 30.87,
+      "ADS_L3_DE_pct": 36.27,
+      "ADS_L3_Gain_T_dB": 8.27,
+      "Pred_S11_dB": -10.41,
+      "ADS_L3_S11_dB": -10.24
+    },
+    {
+      "f_ghz": 1.0,
+      "Pred_Pout_dBm": 39.41,
+      "ADS_L3_Pout_dBm": 39.43,
+      "Pred_PAE_avs_pct": 28.91,
+      "ADS_L3_PAE_avs_pct": 29.41,
+      "ADS_L3_DE_pct": 34.69,
+      "ADS_L3_Gain_T_dB": 8.18,
+      "Pred_S11_dB": -10.75,
+      "ADS_L3_S11_dB": -10.44
+    },
+    {
+      "f_ghz": 1.25,
+      "Pred_Pout_dBm": 40.92,
+      "ADS_L3_Pout_dBm": 40.88,
+      "Pred_PAE_avs_pct": 42.47,
+      "ADS_L3_PAE_avs_pct": 44.21,
+      "ADS_L3_DE_pct": 49.62,
+      "ADS_L3_Gain_T_dB": 9.63,
+      "Pred_S11_dB": -14.33,
+      "ADS_L3_S11_dB": -12.9
+    },
+    {
+      "f_ghz": 1.5,
+      "Pred_Pout_dBm": 40.85,
+      "ADS_L3_Pout_dBm": 40.62,
+      "Pred_PAE_avs_pct": 51.52,
+      "ADS_L3_PAE_avs_pct": 50.7,
+      "ADS_L3_DE_pct": 57.33,
+      "ADS_L3_Gain_T_dB": 9.37,
+      "Pred_S11_dB": -14.28,
+      "ADS_L3_S11_dB": -14.38
+    },
+    {
+      "f_ghz": 1.75,
+      "Pred_Pout_dBm": 39.85,
+      "ADS_L3_Pout_dBm": 39.82,
+      "Pred_PAE_avs_pct": 56.12,
+      "ADS_L3_PAE_avs_pct": 56.21,
+      "ADS_L3_DE_pct": 65.28,
+      "ADS_L3_Gain_T_dB": 8.57,
+      "Pred_S11_dB": -11.22,
+      "ADS_L3_S11_dB": -11.29
+    },
+    {
+      "f_ghz": 2.0,
+      "Pred_Pout_dBm": 39.66,
+      "ADS_L3_Pout_dBm": 39.48,
+      "Pred_PAE_avs_pct": 49.97,
+      "ADS_L3_PAE_avs_pct": 50.17,
+      "ADS_L3_DE_pct": 59.05,
+      "ADS_L3_Gain_T_dB": 8.23,
+      "Pred_S11_dB": -10.98,
+      "ADS_L3_S11_dB": -11.19
+    },
+    {
+      "f_ghz": 2.25,
+      "Pred_Pout_dBm": 40.23,
+      "ADS_L3_Pout_dBm": 40.46,
+      "Pred_PAE_avs_pct": 42.04,
+      "ADS_L3_PAE_avs_pct": 44.34,
+      "ADS_L3_DE_pct": 50.39,
+      "ADS_L3_Gain_T_dB": 9.21,
+      "Pred_S11_dB": -12.73,
+      "ADS_L3_S11_dB": -13.13
+    },
+    {
+      "f_ghz": 2.5,
+      "Pred_Pout_dBm": 40.5,
+      "ADS_L3_Pout_dBm": 40.84,
+      "Pred_PAE_avs_pct": 39.08,
+      "ADS_L3_PAE_avs_pct": 42.15,
+      "ADS_L3_DE_pct": 47.36,
+      "ADS_L3_Gain_T_dB": 9.59,
+      "Pred_S11_dB": -17.36,
+      "ADS_L3_S11_dB": -18.95
+    },
+    {
+      "f_ghz": 2.75,
+      "Pred_Pout_dBm": 41.0,
+      "ADS_L3_Pout_dBm": 41.23,
+      "Pred_PAE_avs_pct": 44.55,
+      "ADS_L3_PAE_avs_pct": 46.07,
+      "ADS_L3_DE_pct": 51.22,
+      "ADS_L3_Gain_T_dB": 9.98,
+      "Pred_S11_dB": -15.63,
+      "ADS_L3_S11_dB": -15.68
+    },
+    {
+      "f_ghz": 3.0,
+      "Pred_Pout_dBm": 40.9,
+      "ADS_L3_Pout_dBm": 40.77,
+      "Pred_PAE_avs_pct": 50.78,
+      "ADS_L3_PAE_avs_pct": 49.02,
+      "ADS_L3_DE_pct": 55.19,
+      "ADS_L3_Gain_T_dB": 9.52,
+      "Pred_S11_dB": -11.77,
+      "ADS_L3_S11_dB": -11.38
+    },
+    {
+      "f_ghz": 3.25,
+      "Pred_Pout_dBm": 40.21,
+      "ADS_L3_Pout_dBm": 39.75,
+      "Pred_PAE_avs_pct": 47.58,
+      "ADS_L3_PAE_avs_pct": 43.25,
+      "ADS_L3_DE_pct": 50.36,
+      "ADS_L3_Gain_T_dB": 8.5,
+      "Pred_S11_dB": -12.86,
+      "ADS_L3_S11_dB": -11.97
+    },
+    {
+      "f_ghz": 3.5,
+      "Pred_Pout_dBm": 40.18,
+      "ADS_L3_Pout_dBm": 39.92,
+      "Pred_PAE_avs_pct": 43.11,
+      "ADS_L3_PAE_avs_pct": 42.08,
+      "ADS_L3_DE_pct": 48.68,
+      "ADS_L3_Gain_T_dB": 8.67,
+      "Pred_S11_dB": -18.17,
+      "ADS_L3_S11_dB": -17.92
+    },
+    {
+      "f_ghz": 3.75,
+      "Pred_Pout_dBm": 40.23,
+      "ADS_L3_Pout_dBm": 40.62,
+      "Pred_PAE_avs_pct": 41.66,
+      "ADS_L3_PAE_avs_pct": 44.7,
+      "ADS_L3_DE_pct": 50.54,
+      "ADS_L3_Gain_T_dB": 9.37,
+      "Pred_S11_dB": -13.03,
+      "ADS_L3_S11_dB": -18.74
+    },
+    {
+      "f_ghz": 4.0,
+      "Pred_Pout_dBm": 39.92,
+      "ADS_L3_Pout_dBm": 39.88,
+      "Pred_PAE_avs_pct": 48.85,
+      "ADS_L3_PAE_avs_pct": 48.68,
+      "ADS_L3_DE_pct": 56.42,
+      "ADS_L3_Gain_T_dB": 8.63,
+      "Pred_S11_dB": -12.01,
+      "ADS_L3_S11_dB": -13.72
+    }
+  ],
+  "power_compression": {
+    "pow_0p5g": {
+      "P1dB_dBm": 34.99297988750804,
+      "P3dB_dBm": null,
+      "peak_PAE_pct": 47.48
+    },
+    "pow_2p0g": {
+      "P1dB_dBm": 34.50808573876613,
+      "P3dB_dBm": 38.71216862858593,
+      "peak_PAE_pct": 50.67
+    },
+    "pow_4p0g": {
+      "P1dB_dBm": 34.690656388346504,
+      "P3dB_dBm": 39.80822294045289,
+      "peak_PAE_pct": 49.01
+    }
+  }
+}
