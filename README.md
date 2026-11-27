@@ -19,9 +19,10 @@ cd rf-ads-surrogate
 python -m pip install -r requirements.txt
 ```
 
-Download `rf-ads-surrogate-weights.zip` from the [v0.1.0 GitHub release](https://github.com/Raven49963/rf-ads-surrogate/releases/tag/v0.1.0) and extract it in the repository root. The archive places checkpoints under `pixels_momentum/surrogate/`. It includes a SHA-256 manifest. The checkpoints load with PyTorch's `weights_only=True` mode.
+Run the download helper to fetch the default passive checkpoint from the [v0.1.0 GitHub release](https://github.com/Raven49963/rf-ads-surrogate/releases/tag/v0.1.0) and verify its SHA-256 hash. For a manual download, extract `rf-ads-surrogate-quickstart.zip` in the repository root. The checkpoints load with PyTorch's `weights_only=True` mode.
 
 ```sh
+python download_weights.py
 python pixels_momentum/surrogate/predict_em.py examples/uwb_imn_mask.npy --out predicted_imn.s2p
 ```
 
@@ -32,6 +33,7 @@ An input mask is a NumPy array of shape `(8, 8)` containing zeros and ones. A on
 ## Optimize a hybrid PA
 
 ```sh
+python download_weights.py --all
 python pixels_momentum/surrogate/uwb_0p5_4g/design_uwb_0p5_4g_pa.py --out-dir design_run_local
 ```
 
