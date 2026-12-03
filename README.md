@@ -8,6 +8,14 @@ Use the three-member passive ensembles with the CG2H40010F active core to search
 
 A PyTorch workflow for designing pixelated RF matching networks and GaN power amplifiers. The passive ensemble predicts complex two-port S-parameters from an 8×8 copper mask. The active ensemble estimates large-signal behavior from frequency, input drive, and source/load reflection coefficients. A circuit cascade combines the predictions to rank designs before Keysight ADS Momentum and harmonic-balance (HB) verification.
 
+## PixelPA in figures
+
+![PixelPA C4 blind evaluation showing EM errors, PA efficiency and ADS review decisions](benchmarks/figures/c4-ads-verification.png)
+
+At 29 dBm across six frequencies from 2.2 to 2.7 GHz, ADS harmonic balance confirmed 18 of 30 candidates met the PA targets. The C4 rule automatically accepted 6, routed 19 to HB and rejected 5. All 6 automatic acceptances met the targets in this batch.
+
+[Explore the five full-resolution figures](docs/GALLERY.md) · [Read the per-design results](benchmarks/step8_final_ads_verify_summary.json)
+
 ## What you can do
 
 - Predict reciprocal, passive two-port S-parameters and export a 50 Ω Touchstone file from a binary layout mask on CPU or CUDA.
