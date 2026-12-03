@@ -5,8 +5,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from em_checkpoints import load_em_family
-from loss_fidelity_utils import predict_ensemble_energy
+from em_checkpoints import load_em_family, predict_em_center
 from verify_candidates import write_touchstone_s2p
 
 
@@ -30,7 +29,7 @@ def main():
         torch.set_num_threads(min(4, torch.get_num_threads()))
 
     models, frequencies = load_em_family(args.checkpoint, torch.device(args.device))
-    center, _, _ = predict_ensemble_energy(models, torch.from_numpy(mask.astype(np.float32))[None])
+    center, _ = predict_em_center(models, mask[None], torch.device(args.device))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     write_touchstone_s2p(args.out, frequencies, center[0].numpy(),
                          comment=f"Surrogate prediction from {args.checkpoint.name}")

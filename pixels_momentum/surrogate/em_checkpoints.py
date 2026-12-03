@@ -17,7 +17,17 @@ def load_em_family(ckpt_path: Path, device: torch.device):
     arch = int(ckpt.get("arch_version", 2))
     models = []
     for sd in ckpt["models_state_dict"]:
-        if cls_name == "CoordResNetV5TopoRing" or "toporing" in ckpt_path.stem.lower():
+        if cls_name in {"CoordResNetV6PhysXAttn", "CoordResNetV7Compact"}:
+            from research_em_v6 import CoordResNetV6PhysXAttn
+            from research_em_v7 import CoordResNetV7Compact
+
+            params = {k: ckpt[k] for k in ("grid_size", "head_hidden", "head_dropout", "num_poles", "spec_ch")}
+            params["num_freqs"] = len(freq_hz)
+            if cls_name == "CoordResNetV7Compact":
+                m = CoordResNetV7Compact(**params, q_max=ckpt["q_max"]).to(device)
+            else:
+                m = CoordResNetV6PhysXAttn(**params).to(device)
+        elif cls_name == "CoordResNetV5TopoRing" or "toporing" in ckpt_path.stem.lower():
             m = CoordResNetV5TopoRing(
                 grid_size=int(ckpt["grid_size"]),
                 num_freqs=len(freq_hz),
@@ -55,3 +65,15 @@ def load_em_family(ckpt_path: Path, device: torch.device):
             p.requires_grad_(False)
         models.append(m)
     return models, freq_hz
+
+
+@torch.no_grad()
+def predict_em_center(models, masks, device):
+    """Return center and member spread using the checkpoint family's aggregation."""
+    from research_em_v7 import CoordResNetV7Compact, predict_v7_ensemble_plain
+    from loss_fidelity_utils import predict_ensemble_energy
+
+    if isinstance(models[0], CoordResNetV7Compact):
+        return predict_v7_ensemble_plain(models, masks, device)
+    center, spread, _ = predict_ensemble_energy(models, torch.from_numpy(masks.astype(np.float32)))
+    return center, spread

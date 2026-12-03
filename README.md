@@ -1,5 +1,9 @@
 # RF ADS Surrogate
 
+## C2, C3 and C4 narrowband release
+
+Use the three-member passive ensembles with the CG2H40010F active core to search input/output matching masks. The [user guide and parameter reference](docs/USER_GUIDE.md) covers checkpoint selection, installation and Touchstone export. Follow the [inverse design guide](docs/INVERSE_DESIGN.md) for a design brief and a runnable search, and the [active learning guide](docs/ACTIVE_LEARNING.md) to label new layouts in ADS and adapt C4. Portable weights and checksums are on [Hugging Face](https://huggingface.co/Ravenqh/rf-ads-surrogate/tree/main/weights/research).
+
 A PyTorch workflow for designing pixelated RF matching networks and GaN power amplifiers. The passive ensemble predicts complex two-port S-parameters from an 8×8 copper mask. The active ensemble estimates large-signal behavior from frequency, input drive, and source/load reflection coefficients. A circuit cascade combines the predictions to rank designs before Keysight ADS Momentum and harmonic-balance (HB) verification.
 
 ## What you can do

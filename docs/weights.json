@@ -1,0 +1,97 @@
+{
+  "repository": "Ravenqh/rf-ads-surrogate",
+  "revision": "44e07de0c343885adaf687318e9238051865c119",
+  "models": {
+    "c2": {
+      "file": "weights/research/c2.pt",
+      "bytes": 36742591,
+      "sha256": "c726835c89b3de52eff49700d32c662bacbe73bea4e859e2db67854a83f58787",
+      "source_checkpoint": "ckpt_step5_armC2_reg_pa_sel.pt",
+      "source_sha256": "aca5729ed8ae20512d4a48fd7f5db073919bb9999d68c0bca58b86499c3e0c41",
+      "members": 3,
+      "model_class": "CoordResNetV6PhysXAttn",
+      "arch_version": 6,
+      "grid_size": 8,
+      "num_freqs": 80,
+      "head_hidden": 256,
+      "head_dropout": 0.26,
+      "num_poles": 24,
+      "spec_ch": 96,
+      "seeds": [
+        2026,
+        2027,
+        2028
+      ]
+    },
+    "c3": {
+      "file": "weights/research/c3.pt",
+      "bytes": 36742591,
+      "sha256": "4fa426184241a20bbd90ce669f1522d01e9370011a1062b14deba1f49b532782",
+      "source_checkpoint": "ckpt_step7_C3_em_sel.pt",
+      "source_sha256": "d0c3611cc6927edabfd4d4379aa8a8ccc24ee3eb56b9b19ecbea8a92ca50b3a6",
+      "members": 3,
+      "model_class": "CoordResNetV6PhysXAttn",
+      "arch_version": 6,
+      "grid_size": 8,
+      "num_freqs": 80,
+      "head_hidden": 256,
+      "head_dropout": 0.26,
+      "num_poles": 24,
+      "spec_ch": 96,
+      "seeds": [
+        2026,
+        2027,
+        2028
+      ]
+    },
+    "c4": {
+      "file": "weights/research/c4.pt",
+      "bytes": 19651133,
+      "sha256": "7914c94fa4772ebd2130f0f6c994b05dbe4fcb9f425d028cdbac1bb97dcd11c4",
+      "source_checkpoint": "ckpt_step8_C4_em_best.pt",
+      "source_sha256": "3a7f5290026550f7b3f19ec298f13f6a851926f02714f3adfeae1e219b02c6f7",
+      "members": 3,
+      "model_class": "CoordResNetV7Compact",
+      "arch_version": 7,
+      "grid_size": 8,
+      "num_freqs": 80,
+      "head_hidden": 160,
+      "head_dropout": 0.25,
+      "num_poles": 28,
+      "spec_ch": 96,
+      "q_max": 110.0,
+      "seeds": [
+        2026,
+        2027,
+        2028
+      ]
+    },
+    "c4-gap": {
+      "file": "weights/research/c4-gap.pt",
+      "bytes": 19684421,
+      "sha256": "0ebc06c6c8066b9a0da90eb857f78db6519c4e6e1e8cc1db3ee4c7fcc80df1de",
+      "source_checkpoint": "ckpt_step8_C4_gap_guarded.pt",
+      "source_sha256": "8f5ba665bf42f507c53210d988d8ec0458cfb07825aeab1ac495ea6e098308ce",
+      "members": 3,
+      "model_class": "CoordResNetV7Compact",
+      "arch_version": 7,
+      "grid_size": 8,
+      "num_freqs": 80,
+      "head_hidden": 160,
+      "head_dropout": 0.25,
+      "num_poles": 28,
+      "spec_ch": 96,
+      "q_max": 110.0,
+      "seeds": [
+        2026,
+        2027,
+        2028
+      ]
+    },
+    "active": {
+      "file": "weights/full_pa/full_pa_active_surrogate.pt",
+      "bytes": 10068397,
+      "sha256": "8555a74e89f74b58896ed1b50be0e5a12799b83f32225080f79e6d92f245ec66"
+    }
+  }
+}
