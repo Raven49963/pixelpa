@@ -1,4 +1,4 @@
-# Active learning with Momentum and HB labels
+# Active learning for PixelPA with Momentum and HB labels
 
 Use new simulations to improve the regions that matter to your design. The expensive label is a Momentum two-port or a verified HB curve. The model predicts and proposes candidates between labeling rounds. The local adaptation command below updates a copy of C4 using your EM labels; ADS jobs and model promotion are separate steps.
 

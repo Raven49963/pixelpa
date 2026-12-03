@@ -85,7 +85,7 @@ def write_touchstone_s2p(out_path: Path, freq_hz: np.ndarray, s6: np.ndarray, co
     sv_max = np.linalg.svd(smat, compute_uv=False)[:, 0]
     s6_f64 = s6_f64 / np.maximum(sv_max / 0.99990, 1.0)[:, None]
     lines = [
-        "! Two-port data exported by RF ADS Surrogate",
+        "! Two-port data exported by PixelPA",
         f"! {comment}" if comment else "! 8x8 Pixelated PA Output Matching Network (RO4350B 20mil)",
         "# GHz S RI R 50.0",
     ]

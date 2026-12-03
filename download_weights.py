@@ -1,4 +1,4 @@
-"""Download and verify RF ADS Surrogate checkpoints from pinned release sources."""
+"""Download and verify PixelPA checkpoints from pinned release sources."""
 from argparse import ArgumentParser
 import hashlib
 import json
@@ -7,7 +7,7 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import quote
 from urllib.request import urlopen
 
-RELEASE_URL = "https://github.com/Raven49963/rf-ads-surrogate/releases/download/v0.1.0"
+RELEASE_URL = "https://github.com/Raven49963/pixelpa/releases/download/v0.1.0"
 DEFAULT_PASSIVE = "uwb_0p5_4g/surrogate_v5_uwb_0p5_4g.pt"
 
 
@@ -28,7 +28,7 @@ def main():
     root = Path(__file__).resolve().parent
     if args.research:
         bundle = json.loads((root / "docs" / "weights.json").read_text(encoding="utf-8"))
-        base_url = "https://huggingface.co/Ravenqh/rf-ads-surrogate/resolve/" + bundle["revision"]
+        base_url = f"https://huggingface.co/{bundle['repository']}/resolve/{bundle['revision']}"
         target = root
         entries = [(bundle["models"][k]["file"], bundle["models"][k]) for k in dict.fromkeys(args.research)]
     else:

@@ -1,4 +1,4 @@
-# Inverse design of narrowband matching networks
+# Inverse design of narrowband matching networks with PixelPA
 
 Specify an electrical brief, then search paired input (IMN) and output (OMN) copper masks. The genetic algorithm repairs layout candidates, evaluates the passive and active ensembles, and ranks the predicted system response. Outputs from the command below are ready for independent EM and circuit verification.
 

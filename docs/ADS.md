@@ -1,4 +1,4 @@
-# Optional ADS validation
+# ADS validation for PixelPA
 
 The offline inference and hybrid surrogate search use only NumPy and PyTorch (plus Matplotlib for plots). The validation scripts expect the products and files below on the local machine.
 

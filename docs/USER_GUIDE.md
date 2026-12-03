@@ -1,4 +1,4 @@
-# User guide and model parameters
+# PixelPA user guide and model parameters
 
 The passive network maps one binary copper mask to a reciprocal two-port. A complete PA design uses two masks, a fixed gate and drain bias-network cascade, and a separate active-core ensemble. Use the passive prediction for EM screening and the system prediction for ranking candidates. Final electrical acceptance uses Momentum and harmonic balance (HB).
 
@@ -7,8 +7,8 @@ The passive network maps one binary copper mask to a reciprocal two-port. A comp
 Use Python 3.11 or 3.12. Run these commands from a new checkout. CPU inference requires NumPy, PyTorch and Matplotlib. Installing the project dependencies and downloading model files require internet access. Subsequent inference works offline.
 
 ```sh
-git clone https://github.com/Raven49963/rf-ads-surrogate.git
-cd rf-ads-surrogate
+git clone https://github.com/Raven49963/pixelpa.git
+cd pixelpa
 python -m pip install -r requirements.txt
 python download_weights.py --research c4 active
 python pixels_momentum/surrogate/predict_em.py examples/uwb_imn_mask.npy --checkpoint weights/research/c4.pt --out predicted_imn.s2p
@@ -26,7 +26,7 @@ The example mask exercises the passive interface. The output is an 80-frequency 
 | c4-gap | V7 Compact alternative selected with a training–validation gap penalty | 96 / 160 / 28 | 0.25 | 3 members, complex mean |
 | active | Fixed-device active core shared by the narrowband system searches | Residual MLP; combines fundamental and harmonic terminations | See checkpoint metadata | Member PA outputs are averaged |
 
-Names map to `weights/research/<name>.pt` except `active`, which maps to `weights/full_pa/full_pa_active_surrogate.pt`. Use `python download_weights.py --research c2 c3 c4 c4-gap active` for the complete set. Files load with PyTorch's restricted weights-only loader. Dropout applies in training. The two C4 variants have 1,618,917 parameters per member, a rational-head Q ceiling of 110 and training seeds 2026, 2027 and 2028. The designated C4 was evaluated with a 65-point dense band-edge auxiliary output during development. The released Touchstone and system-search commands use the 80-point output.
+The public model names are **PixelPA-C2**, **PixelPA-C3**, **PixelPA-C4** and **PixelPA-C4-Gap**. The short download names map to `weights/research/<name>.pt` except `active`, which maps to `weights/full_pa/full_pa_active_surrogate.pt`. Use `python download_weights.py --research c2 c3 c4 c4-gap active` for the complete set. Files load with PyTorch's restricted weights-only loader. Dropout applies in training. The two C4 variants have 1,618,917 parameters per member, a rational-head Q ceiling of 110 and training seeds 2026, 2027 and 2028. The designated C4 was evaluated with a 65-point dense band-edge auxiliary output during development. The released Touchstone and system-search commands use the 80-point output.
 
 ## Electrical interface and reference design
 

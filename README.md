@@ -1,8 +1,10 @@
-# RF ADS Surrogate
+# PixelPA
+
+Surrogate-Assisted Inverse Design for RF Power Amplifiers
 
 ## C2, C3 and C4 narrowband release
 
-Use the three-member passive ensembles with the CG2H40010F active core to search input/output matching masks. The [user guide and parameter reference](docs/USER_GUIDE.md) covers checkpoint selection, installation and Touchstone export. Follow the [inverse design guide](docs/INVERSE_DESIGN.md) for a design brief and a runnable search, and the [active learning guide](docs/ACTIVE_LEARNING.md) to label new layouts in ADS and adapt C4. Portable weights and checksums are on [Hugging Face](https://huggingface.co/Ravenqh/rf-ads-surrogate/tree/main/weights/research).
+Use the three-member passive ensembles with the CG2H40010F active core to search input/output matching masks. The [user guide and parameter reference](docs/USER_GUIDE.md) covers checkpoint selection, installation and Touchstone export. Follow the [inverse design guide](docs/INVERSE_DESIGN.md) for a design brief and a runnable search, and the [active learning guide](docs/ACTIVE_LEARNING.md) to label new layouts in ADS and adapt C4. Portable weights and checksums are on [Hugging Face](https://huggingface.co/Ravenqh/pixelpa/tree/main/weights/research).
 
 A PyTorch workflow for designing pixelated RF matching networks and GaN power amplifiers. The passive ensemble predicts complex two-port S-parameters from an 8×8 copper mask. The active ensemble estimates large-signal behavior from frequency, input drive, and source/load reflection coefficients. A circuit cascade combines the predictions to rank designs before Keysight ADS Momentum and harmonic-balance (HB) verification.
 
@@ -13,19 +15,19 @@ A PyTorch workflow for designing pixelated RF matching networks and GaN power am
 - Search a 0.5–4 GHz hybrid design with pixelated matching sections, lumped elements, and a broadband bias network.
 - Compare predictions with frozen-design, Momentum, and HB benchmarks. See [Model details](MODEL_CARD.md) and [ADS workflow](docs/ADS.md).
 
-Browse the checkpoints, model card, and evaluation metrics on [Hugging Face](https://huggingface.co/Ravenqh/rf-ads-surrogate).
+Browse the checkpoints, model card, and evaluation metrics on [Hugging Face](https://huggingface.co/Ravenqh/pixelpa).
 
 ## Quick start
 
 Use Python 3.11 or 3.12. From the cloned repository, create and activate a virtual environment and install the dependencies.
 
 ```sh
-git clone https://github.com/Raven49963/rf-ads-surrogate.git
-cd rf-ads-surrogate
+git clone https://github.com/Raven49963/pixelpa.git
+cd pixelpa
 python -m pip install -r requirements.txt
 ```
 
-Run the download helper to fetch the default passive checkpoint from the [v0.1.0 GitHub release](https://github.com/Raven49963/rf-ads-surrogate/releases/tag/v0.1.0) and verify its SHA-256 hash. For a manual download, extract `rf-ads-surrogate-quickstart.zip` in the repository root. The checkpoints load with PyTorch's `weights_only=True` mode.
+Run the download helper to fetch the default passive checkpoint from the [v0.1.0 GitHub release](https://github.com/Raven49963/pixelpa/releases/tag/v0.1.0) and verify its SHA-256 hash. For a manual download, extract `rf-ads-surrogate-quickstart.zip` in the repository root. The checkpoints load with PyTorch's `weights_only=True` mode.
 
 ```sh
 python download_weights.py
