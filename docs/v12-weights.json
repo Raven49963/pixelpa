@@ -1,0 +1,20 @@
+{
+  "repository": "Ravenqh/pixelpa",
+  "revision": "v12.0.0",
+  "models": {
+    "passive": {
+      "file": "weights/v12/passive.pt",
+      "sha256": "79e27d2a128225ed992c5627de22d3720fe384acf09ac9b42ec1c9d9162d9d8b",
+      "bytes": 19848637,
+      "members": 3,
+      "source_sha256": "7ad91d310b2cf496819cf0c9839fb898f3750d4c652767c646eae57cd2c6ab0a"
+    },
+    "active": {
+      "file": "weights/v12/active.pt",
+      "sha256": "39e0ed3a5affdc0b2c4a46c0bc99fa50895ccb8f2e952c61f0e1d77bd8b42d48",
+      "bytes": 30109609,
+      "members": 5,
+      "source_sha256": "ac9e6af66a377066b77bd203b5291e1637067875b245d35a523f2cbc73514a6c"
+    }
+  }
+}

@@ -2,6 +2,10 @@
 
 Surrogate-Assisted Inverse Design for RF Power Amplifiers
 
+## V12 stable inference release
+
+Score a pair or batch of 8×8 input and output matching masks with the frozen C5 + L_OMN passive ensemble, active PA v4 ensemble and V12 six-frequency calibration. The release includes a reproducible ADS failure case and a CPU/CUDA command. Use V12 to shortlist candidates for Momentum and harmonic-balance verification. [V12 setup, parameters and evaluation](docs/V12.md) · [Versioned weights](https://huggingface.co/Ravenqh/pixelpa/tree/v12.0.0/weights/v12)
+
 ## C2, C3 and C4 narrowband release
 
 Use the three-member passive ensembles with the CG2H40010F active core to search input/output matching masks. The [user guide and parameter reference](docs/USER_GUIDE.md) covers checkpoint selection, installation and Touchstone export. Follow the [inverse design guide](docs/INVERSE_DESIGN.md) for a design brief and a runnable search, and the [active learning guide](docs/ACTIVE_LEARNING.md) to label new layouts in ADS and adapt C4. Portable weights and checksums are on [Hugging Face](https://huggingface.co/Ravenqh/pixelpa/tree/main/weights/research).

@@ -21,16 +21,19 @@ def matches(path, expected):
 def main():
     parser = ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--v12", action="store_true", help="Download the frozen V12 passive and active ensembles")
     group.add_argument("--all", action="store_true", help="Download the ten original release checkpoints")
     group.add_argument("--research", nargs="+", choices=["c2", "c3", "c4", "c4-gap", "active"],
                        help="Download named narrowband models to weights/ under the checkout")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
-    if args.research:
-        bundle = json.loads((root / "docs" / "weights.json").read_text(encoding="utf-8"))
+    if args.research or args.v12:
+        registry = "v12-weights.json" if args.v12 else "weights.json"
+        bundle = json.loads((root / "docs" / registry).read_text(encoding="utf-8"))
         base_url = f"https://huggingface.co/{bundle['repository']}/resolve/{bundle['revision']}"
         target = root
-        entries = [(bundle["models"][k]["file"], bundle["models"][k]) for k in dict.fromkeys(args.research)]
+        selected = bundle["models"] if args.v12 else dict.fromkeys(args.research)
+        entries = [(bundle["models"][k]["file"], bundle["models"][k]) for k in selected]
     else:
         target = root / "pixels_momentum" / "surrogate"
         base_url = RELEASE_URL
@@ -42,7 +45,7 @@ def main():
         rel = PurePosixPath(name)
         if rel.is_absolute() or ".." in rel.parts or rel.suffix != ".pt":
             raise ValueError(f"Unexpected checkpoint name in manifest: {name}")
-        remote_name = name if args.research else rel.name
+        remote_name = name if args.research or args.v12 else rel.name
         path = target.joinpath(*rel.parts)
         if matches(path, expected):
             print(f"Already verified: {name}", flush=True)
