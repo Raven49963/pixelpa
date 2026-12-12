@@ -1,5 +1,11 @@
 # PixelPA model card
 
+## V14.4.0 · LC lattice and hybrid matching
+
+Score connected 8×8 IMN/OMN pairs or add 16 tunable microstrip dimensions at 29 dBm, 2.20–2.70 GHz. V14 replaces the V12 passive C5 ensemble with three learned LC lattices, retains the five active PA v4 networks and adds separate pure and hybrid corrections. On 56 historical-core holdouts, the hybrid correction reduced worst-band S11 MAE from 0.371 to 0.166 dB relative to V14.3. Every candidate still goes to ADS for verification.
+
+[Architecture, commands and benchmarks](docs/V14.md) · [V14.4 weights](https://huggingface.co/Ravenqh/pixelpa/tree/v14.4.0/weights/v14)
+
 ## C2, C3 and C4 narrowband release
 
 Use the three-member passive ensembles with the CG2H40010F active core to search input/output matching masks. The [user guide and parameter reference](docs/USER_GUIDE.md) covers checkpoint selection, installation and Touchstone export. Follow the [inverse design guide](docs/INVERSE_DESIGN.md) for a design brief and a runnable search, and the [active learning guide](docs/ACTIVE_LEARNING.md) to label new layouts in ADS and adapt C4. Portable weights and checksums are on [Hugging Face](https://huggingface.co/Ravenqh/pixelpa/tree/main/weights/research).

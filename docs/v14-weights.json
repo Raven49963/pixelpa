@@ -1,0 +1,26 @@
+{
+  "repository": "Ravenqh/pixelpa",
+  "revision": "v14.4.0",
+  "models": {
+    "active": {
+      "file": "weights/v14/active.pt",
+      "bytes": 30109609,
+      "sha256": "39e0ed3a5affdc0b2c4a46c0bc99fa50895ccb8f2e952c61f0e1d77bd8b42d48"
+    },
+    "lattice": {
+      "file": "weights/v14/lattice.pt",
+      "bytes": 158716,
+      "sha256": "adb6cd7d3124149ba207a103c40685f627ae4bc67fac2c2853bb2e7718fafcc0"
+    },
+    "mesh1423": {
+      "file": "weights/v14/mesh1423.pt",
+      "bytes": 200393,
+      "sha256": "83b0ddd9a4793fc3a71485d8819660d6eda68042db37def8b0cd56b2c1adba1c"
+    },
+    "mesh1424": {
+      "file": "weights/v14/mesh1424.pt",
+      "bytes": 200393,
+      "sha256": "096688919aa6b656d4a0a1b792061cdabea65c58f10d63ad912f69ef53c6e221"
+    }
+  }
+}

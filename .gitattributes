@@ -1,0 +1,3 @@
+docs/v14-weights.json text eol=lf
+pixels_momentum/surrogate/v14/calibration.json text eol=lf
+examples/v14_*.npz binary

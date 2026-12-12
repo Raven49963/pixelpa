@@ -2,6 +2,12 @@
 
 Surrogate-Assisted Inverse Design for RF Power Amplifiers
 
+## V14.4.0 · LC lattice and hybrid matching
+
+Score connected 8×8 IMN/OMN pairs or add 16 tunable microstrip dimensions at 29 dBm, 2.20–2.70 GHz. V14 replaces the V12 passive C5 ensemble with three learned LC lattices, retains the five active PA v4 networks and adds separate pure and hybrid corrections. On 56 historical-core holdouts, the hybrid correction reduced worst-band S11 MAE from 0.371 to 0.166 dB relative to V14.3. Every candidate still goes to ADS for verification.
+
+[Architecture, commands and benchmarks](docs/V14.md) · [V14.4 weights](https://huggingface.co/Ravenqh/pixelpa/tree/v14.4.0/weights/v14)
+
 ## V12 stable inference release
 
 Score a pair or batch of 8×8 input and output matching masks with the frozen C5 + L_OMN passive ensemble, active PA v4 ensemble and V12 six-frequency calibration. The release includes a reproducible ADS failure case and a CPU/CUDA command. Use V12 to shortlist candidates for Momentum and harmonic-balance verification. [V12 setup, parameters and evaluation](docs/V12.md) · [Versioned weights](https://huggingface.co/Ravenqh/pixelpa/tree/v12.0.0/weights/v12)
